@@ -59,6 +59,14 @@ jobs:
                  ### Complejidad (S/M/L) y riesgos
                  ### Información que falta / preguntas al autor
                - Revisa el código real antes de diagnosticar; no inventes funciones ni líneas.
+               - Formato del comentario (GitHub Flavored Markdown):
+                 - Primera línea: `<!-- claude-triage -->`, seguida de una línea en blanco.
+                 - Encabezados con `###`, con los nombres exactos de la estructura indicada.
+                 - Listas con `- ` (guion y espacio); sin sangrías de más de 2 espacios.
+                 - Funciones, variables y rutas en `código inline`, p. ej. `collide()` o `game.js:120`.
+                 - Fragmentos de código en bloques con ``` y el lenguaje indicado (```js).
+                 - Tablas solo con sintaxis de tuberías, con cabecera y línea separadora `|---|`.
+                 - Nada de HTML (`<br>`, `<div>`, etc.) salvo el marcador inicial.
 
             3. Restricciones
                - No modifiques ningún archivo del repositorio ni hagas commits.
