@@ -261,6 +261,7 @@ function togglePause() {
 }
 
 function loop(ts) {
+  if (gameOver) return;
   const dt = ts - lastTime;
   lastTime = ts;
   dropAccum += dt;
@@ -273,6 +274,9 @@ function loop(ts) {
     }
   }
   draw();
+  // endGame() puede dispararse dentro de este mismo frame (lockPiece → spawn);
+  // su cancelAnimationFrame no cubre el frame en curso, así que no reprogramar.
+  if (gameOver) return;
   animId = requestAnimationFrame(loop);
 }
 
