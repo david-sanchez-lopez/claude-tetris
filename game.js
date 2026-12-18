@@ -13,6 +13,11 @@ const COLORS = [
   '#e57373', // Z - red
   '#90caf9', // J - azul pálido
   '#ffb74d', // L - orange
+  '#f06292', // + - rosa
+  '#4db6ac', // U - verde azulado
+  '#a1887f', // Y - marrón
+  '#fff176', // single - amarillo claro
+  '#7986cb', // hueca - índigo
 ];
 
 const PIECES = [
@@ -24,7 +29,18 @@ const PIECES = [
   [[5,5,0],[0,5,5],[0,0,0]],                  // Z
   [[6,0,0],[6,6,6],[0,0,0]],                  // J
   [[0,0,7],[7,7,7],[0,0,0]],                  // L
+  [[0,8,0],[8,8,8],[0,8,0]],                  // + (pentominó)
+  [[9,0,9],[9,9,9],[0,0,0]],                  // U (pentominó)
+  [[0,10,0,0],[10,10,10,10],[0,0,0,0],[0,0,0,0]], // Y (pentominó)
+  [[11]],                                      // single (recompensa tras Tetris)
+  [[12,12,12],[12,0,12],[12,12,12]],          // hueca 3×3 (reto)
 ];
+
+const PENTOMINOES = [8, 9, 10];
+const SINGLE = 11;
+const HOLLOW = 12;
+const PENTOMINO_CHANCE = 0.08;
+const HOLLOW_CHANCE = 0.04;
 
 const LINE_SCORES = [0, 100, 300, 500, 800];
 
@@ -60,14 +76,26 @@ function loadTheme() {
   }
 }
 
+let rewardPending = false;
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
 }
 
+function pickType() {
+  if (rewardPending) {
+    rewardPending = false;
+    return SINGLE;
+  }
+  const r = Math.random();
+  if (r < PENTOMINO_CHANCE) return PENTOMINOES[Math.floor(Math.random() * PENTOMINOES.length)];
+  if (r < PENTOMINO_CHANCE + HOLLOW_CHANCE) return HOLLOW;
+  return Math.floor(Math.random() * 7) + 1;
+}
+
 function randomPiece() {
-  const type = Math.floor(Math.random() * 7) + 1;
+  const type = pickType();
   const shape = PIECES[type].map(row => [...row]);
   return { type, shape, x: Math.floor(COLS / 2) - Math.floor(shape[0].length / 2), y: 0 };
 }
@@ -125,6 +153,7 @@ function clearLines() {
   }
   if (cleared) {
     lines += cleared;
+    if (cleared === 4) rewardPending = true;
     score += (LINE_SCORES[cleared] || 0) * level;
     level = Math.floor(lines / 10) + 1;
     dropInterval = Math.max(100, 1000 - (level - 1) * 90);
@@ -282,6 +311,7 @@ function loop(ts) {
 
 function init() {
   board = createBoard();
+  rewardPending = false;
   score = 0;
   lines = 0;
   level = 1;
