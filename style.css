@@ -81,6 +81,21 @@ body {
   transition: border-color 0.15s;
 }
 
+#skin-select {
+  background: var(--board-bg);
+  color: var(--accent);
+  border: 1px solid var(--board-border);
+  border-radius: 6px;
+  height: 36px;
+  padding: 0 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#skin-select:hover {
+  border-color: var(--accent);
+}
+
 #theme-toggle:hover {
   border-color: var(--accent);
 }
