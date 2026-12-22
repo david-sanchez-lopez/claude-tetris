@@ -25,6 +25,8 @@ Ciclo principal:
 - `lockPiece()` → `merge()` (fija la pieza en `board`) → `clearLines()` → `spawn()`. `spawn()` promueve `next` a `current`, y si colisiona al aparecer llama a `endGame()`.
 - Entrada: un único listener de `keydown` en `document`. `KeyP` (pausa) se atiende antes del chequeo de `paused`/`gameOver`; el resto se ignora mientras está pausado o terminado.
 
+Skins: `SKINS` (retro/neon/pastel/pixel), cada una `{ colors[1–12], bg, grid, drawBlock }`; `skin` es la activa (`bg`/`grid` null = usa CSS/tema). `drawBlock` delega en `skin.drawBlock`. `#skin-select` es contrato con `game.js`; preferencia en `localStorage['tetris-skin']`. Una skin con `bg` opaco manda sobre el tema claro/oscuro en el canvas.
+
 Reglas de juego que cruzan varias funciones:
 - Velocidad y puntuación dependen de `level`, que se recalcula en `clearLines()` (cada 10 líneas). `dropInterval` se recalcula ahí mismo.
 - Puntos por líneas: `LINE_SCORES[n] × level`. Hard drop +2 por celda, soft drop +1 por fila.
